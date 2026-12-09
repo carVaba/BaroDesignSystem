@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Baro Design System — Preview</title>
+  <link rel="stylesheet" href="./platforms/web.css" />
+  <style>
+    .preview-section {
+      margin-bottom: 32px;
+    }
+
+    .preview-note {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--ds-text-muted);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 12px;
+    }
+
+    .swatch-card {
+      background: var(--ds-bg-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      color: var(--ds-text);
+      font-family: inherit;
+      box-shadow: var(--ds-shadow-card);
+      transition: transform 0.15s ease;
+    }
+
+    .swatch-card:active {
+      transform: scale(0.97);
+    }
+
+    .swatch-chip {
+      height: 52px;
+      border-bottom: 1px solid var(--ds-border);
+    }
+
+    .swatch-meta {
+      padding: 10px 12px;
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .swatch-token {
+      font-size: 11px;
+      color: var(--ds-text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 2px;
+    }
+
+    .chart-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chart-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--ds-radius-pill);
+      border: 1px solid var(--ds-border);
+      background: var(--ds-bg-surface);
+      color: var(--ds-text);
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer;
+    }
+
+    .chart-dot-circle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--ds-border);
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    .type-meta {
+      font-size: 12px;
+      color: var(--ds-text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .mobile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--ds-border);
+    }
+
+    .mobile-row:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-row-right {
+      text-align: right;
+    }
+
+    .goal-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--ds-radius-control);
+      background: color-mix(in srgb, var(--ds-accent) 14%, transparent);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-page">
+    <header class="ds-header">
+      <div>
+        <h1 class="ds-page-title">Baro Design System</h1>
+        <p class="ds-hint">Visual reference for Web, iOS, and Android. Click any color swatch to copy its token.</p>
+      </div>
+      <div class="row-wrap">
+        <button class="ds-btn ds-btn-pill is-accent-text" id="open-modal-btn" type="button">+ Sample Modal</button>
+        <button class="ds-btn ds-btn-pill" id="toast-btn" type="button">Show Toast</button>
+        <button class="ds-btn ds-btn-pill" id="theme-btn" type="button">Theme: System</button>
+      </div>
+    </header>
+
+    <section class="preview-section">
+      <h2 class="ds-section-title">1. Color Tokens</h2>
+      <p class="preview-note">Toggle System, Light, and Dark in the header to verify contrast in both modes.</p>
+      <div class="swatch-grid" id="swatch-grid"></div>
+      <div class="chart-palette" id="chart-palette"></div>
+    </section>
+
+    <section class="preview-section">
+      <h2 class="ds-section-title">2. Typography &amp; Tabular Numbers</h2>
+      <div class="ds-card">
+        <div class="type-row">
+          <span class="ds-card-value is-hero">S/. 1,450.00</span>
+          <span class="type-meta">heroMetric · 30 · 600 · tnum</span>
+        </div>
+        <div class="type-row">
+          <span class="ds-page-title" style="font-size: 28px;">Page Title</span>
+          <span class="type-meta">pageTitle · 28 · 700</span>
+        </div>
+        <div class="type-row">
+          <span class="ds-card-value">S/. 89.20</span>
+          <span class="type-meta">kpiMetric · 22 · 600 · tnum</span>
+        </div>
+        <div class="type-row">
+          <span style="font-size: 16px; font-weight: 600;">Section Title</span>
+          <span class="type-meta">sectionTitle · 16 · 600</span>
+        </div>
+        <div class="type-row">
+          <span>Body copy uses the system font with clean anti-aliasing.</span>
+          <span class="type-meta">body · 15 · 400</span>
+        </div>
+        <div class="type-row">
+          <span class="ds-hint" style="margin: 0;">Caption and helper hints use muted secondary text.</span>
+          <span class="type-meta">caption · 12 · 400</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2 class="ds-section-title">3. Cards &amp; Progress</h2>
+      <div class="ds-grid-kpi">
+        <div class="ds-card">
+          <div class="ds-card-label"><span>This Period</span><span class="ds-badge">Active</span></div>
+          <div class="ds-card-value">S/. 2,340.50</div>
+          <div class="ds-card-sub">Since Mon 1 Dec</div>
+        </div>
+        <div class="ds-card">
+          <div class="ds-card-label"><span>Leftover</span></div>
+          <div class="ds-card-value is-positive">S/. 1,450.00</div>
+          <div class="ds-card-sub">On track for goal</div>
+        </div>
+        <div class="ds-card ds-card-info">
+          <div class="ds-card-label" style="color: var(--ds-accent); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">Reconciled</div>
+          <div class="ds-card-value">S/. 1,412.80</div>
+          <div class="ds-card-sub">Info tint callout card</div>
+        </div>
+      </div>
+
+      <div class="ds-card ds-card-status is-warning" style="margin-bottom: 14px;">
+        <div class="ds-card-label">
+          <span style="font-weight: 600; color: var(--ds-text);">Monthly Goal <span class="ds-pill is-warning" style="margin-left: 6px;">Tight buffer</span></span>
+          <span class="ds-tabular" style="font-weight: 700; color: var(--ds-warning);">84%</span>
+        </div>
+        <div class="ds-progress-track" style="margin: 10px 0;">
+          <div class="ds-progress-fill is-warning" style="width: 84%;"></div>
+        </div>
+        <div class="ds-card-sub ds-tabular">S/. 840.00 / S/. 1,000.00 · 5 days left</div>
+      </div>
+
+      <div class="ds-card ds-card-empty">
+        <div class="row-wrap">
+          <span class="goal-icon" aria-hidden="true">◎</span>
+          <div>
+            <div style="font-weight: 600;">Empty State Card</div>
+            <div class="ds-card-sub" style="margin-top: 2px;">Dashed outline invites a first action without clutter.</div>
+          </div>
+        </div>
+        <button class="ds-btn ds-btn-primary ds-btn-pill" type="button">+ Create Item</button>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2 class="ds-section-title">4. Buttons &amp; Badges</h2>
+      <div class="ds-card">
+        <div class="row-wrap" style="margin-bottom: 16px;">
+          <button class="ds-btn ds-btn-primary" type="button">Primary Action</button>
+          <button class="ds-btn ds-btn-positive" type="button">Save All</button>
+          <button class="ds-btn ds-btn-secondary" type="button">Secondary</button>
+          <button class="ds-btn ds-btn-pill is-accent-text" type="button">+ Pill Action</button>
+          <button class="ds-btn ds-btn-danger-ghost" type="button">Remove</button>
+          <button class="ds-btn ds-btn-secondary" type="button" disabled>Disabled</button>
+        </div>
+        <div class="row-wrap">
+          <span class="ds-badge">Accent Tag</span>
+          <span class="ds-badge is-positive">0% Interest</span>
+          <span class="ds-pill is-warning">Warning Pill</span>
+          <span class="ds-pill is-negative">Over Limit</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2 class="ds-section-title">5. Form Controls</h2>
+      <div class="ds-card">
+        <div class="form-grid">
+          <div class="ds-field">
+            <label class="ds-label" for="sample-title">Title <span style="color: var(--ds-negative);">*</span></label>
+            <input class="ds-input" id="sample-title" type="text" placeholder="e.g. Coffee" />
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="sample-select">Category</label>
+            <select class="ds-select" id="sample-select">
+              <option>Food</option>
+              <option>Transport</option>
+              <option>Utilities</option>
+            </select>
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="sample-error">Amount</label>
+            <input class="ds-input" id="sample-error" type="number" value="0" aria-invalid="true" />
+            <p class="ds-error">Enter an amount greater than 0.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h2 class="ds-section-title">6. Web Table vs Mobile App List</h2>
+      <div class="ds-table-wrap" style="margin-bottom: 14px;">
+        <div class="ds-toolbar" style="margin-bottom: 12px;">
+          <input class="ds-input" style="max-width: 240px; min-height: 36px; background: var(--ds-bg-surface);" type="text" placeholder="Search items..." />
+          <span class="ds-hint" style="margin: 0;">Web uses horizontal scroll inside the card on small screens.</span>
+        </div>
+        <div class="ds-table-scroll">
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ds-tabular">08/12/2026</td>
+                <td>Market Fresh</td>
+                <td><span class="ds-badge is-positive">Groceries</span></td>
+                <td class="ds-tabular">S/. 124.50</td>
+              </tr>
+              <tr>
+                <td class="ds-tabular">07/12/2026</td>
+                <td>City Transit</td>
+                <td><span class="ds-badge">Transport</span></td>
+                <td class="ds-tabular">S/. 18.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-card-label"><span>Mobile App Grouped List Adaptation</span></div>
+        <div class="mobile-row">
+          <div>
+            <div style="font-weight: 500;">Market Fresh</div>
+            <div class="ds-card-sub">08/12/2026 · Groceries</div>
+          </div>
+          <div class="mobile-row-right">
+            <div class="ds-tabular" style="font-weight: 600;">S/. 124.50</div>
+            <span class="ds-badge is-positive">Paid</span>
+          </div>
+        </div>
+        <div class="mobile-row">
+          <div>
+            <div style="font-weight: 500;">City Transit</div>
+            <div class="ds-card-sub">07/12/2026 · Transport</div>
+          </div>
+          <div class="mobile-row-right">
+            <div class="ds-tabular" style="font-weight: 600;">S/. 18.00</div>
+            <span class="ds-badge">Card</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="ds-modal-overlay" id="sample-modal" hidden>
+    <div class="ds-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 class="ds-section-title" id="modal-title">Add Item</h3>
+      <div class="ds-field">
+        <label class="ds-label" for="modal-name">Name</label>
+        <input class="ds-input" id="modal-name" type="text" placeholder="Enter a name" />
+      </div>
+      <div class="ds-modal-actions">
+        <button class="ds-btn ds-btn-secondary" id="modal-cancel" type="button">Cancel</button>
+        <button class="ds-btn ds-btn-primary" id="modal-save" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-toast" id="preview-toast" hidden></div>
+
+  <script>
+    const SWATCHES = [
+      { name: "Canvas", token: "--ds-bg-canvas" },
+      { name: "Surface", token: "--ds-bg-surface" },
+      { name: "Subtle", token: "--ds-bg-subtle" },
+      { name: "Info Tint", token: "--ds-bg-tint-info" },
+      { name: "Border", token: "--ds-border" },
+      { name: "Primary Text", token: "--ds-text" },
+      { name: "Muted Text", token: "--ds-text-muted" },
+      { name: "Accent", token: "--ds-accent" },
+      { name: "Positive", token: "--ds-positive" },
+      { name: "Warning", token: "--ds-warning" },
+      { name: "Negative", token: "--ds-negative" },
+    ];
+
+    const CHART_SERIES = [
+      "#0071E3", "#34C759", "#FF9F0A", "#FF453A", "#AF52DE", "#5AC8FA",
+      "#FFD60A", "#FF375F", "#64D2FF", "#30D158", "#BF5AF2", "#8E8E93",
+    ];
+
+    const toastEl = document.getElementById("preview-toast");
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      toastEl.textContent = msg;
+      toastEl.classList.toggle("is-error", isError);
+      toastEl.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast(`Copied ${text}`);
+    }
+
+    const swatchGrid = document.getElementById("swatch-grid");
+    SWATCHES.forEach(({ name, token }) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "swatch-card";
+      btn.innerHTML = `<div class="swatch-chip" style="background: var(${token});"></div>
+        <div class="swatch-meta"><div class="swatch-name">${name}</div><div class="swatch-token">var(${token})</div></div>`;
+      btn.addEventListener("click", () => copyText(`var(${token})`));
+      swatchGrid.appendChild(btn);
+    });
+
+    const chartWrap = document.getElementById("chart-palette");
+    CHART_SERIES.forEach((hex) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chart-dot";
+      btn.innerHTML = `<span class="chart-dot-circle" style="background:${hex};"></span>${hex}`;
+      btn.addEventListener("click", () => copyText(hex));
+      chartWrap.appendChild(btn);
+    });
+
+    const modes = ["system", "light", "dark"];
+    const labels = { system: "System", light: "Light", dark: "Dark" };
+    let modeIndex = 0;
+    const themeBtn = document.getElementById("theme-btn");
+    themeBtn.addEventListener("click", () => {
+      modeIndex = (modeIndex + 1) % modes.length;
+      const mode = modes[modeIndex];
+      if (mode === "system") {
+        document.documentElement.removeAttribute("data-theme");
+      } else {
+        document.documentElement.setAttribute("data-theme", mode);
+      }
+      themeBtn.textContent = `Theme: ${labels[mode]}`;
+      showToast(`Theme: ${labels[mode]}`);
+    });
+
+    const modal = document.getElementById("sample-modal");
+    document.getElementById("open-modal-btn").addEventListener("click", () => { modal.hidden = false; });
+    document.getElementById("modal-cancel").addEventListener("click", () => { modal.hidden = true; });
+    document.getElementById("modal-save").addEventListener("click", () => {
+      modal.hidden = true;
+      showToast("Saved sample item");
+    });
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.hidden = true; });
+    document.getElementById("toast-btn").addEventListener("click", () => showToast("Design System toast preview"));
+  </script>
+</body>
+</html>
